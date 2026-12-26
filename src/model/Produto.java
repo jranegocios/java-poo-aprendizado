@@ -7,6 +7,10 @@ public class Produto{
     private int quantidade;
 
     public Produto(String nome, double preco, int quantidade){
+        setNome(nome);
+        setPreco(preco);
+        setQuantidade(quantidade);
+        
         this.nome = nome;
         this.preco = preco;
         this.quantidade = quantidade;
@@ -25,6 +29,9 @@ public class Produto{
     }
 
     public  void setNome(String nome){
+         if(nome.isBlank()){
+            throw new IllegalArgumentException("Preencha com o nome do produto");
+        }
         this.nome = nome;
     }
     public void setPreco(double preco){
@@ -34,6 +41,9 @@ public class Produto{
         this.preco = preco;
     }
     public void setQuantidade(int quantidade){
+        if(quantidade < 0 ){
+            throw new IllegalArgumentException("Quantidade invalida! tem que ser diferente de zero");
+        }
         this.quantidade = quantidade;
     }
     public void mostrarDados(){
