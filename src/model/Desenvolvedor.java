@@ -22,6 +22,7 @@ public class Desenvolvedor extends Funcionario {
     public void mostrarDados(){
         super.mostrarDados();
         System.out.println("Linguagem: " + getLinguagem());
+        System.out.println("=================================");
     }
 
 }

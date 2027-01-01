@@ -20,5 +20,6 @@ public class Gerente extends Funcionario{
     public void mostrarDados(){
         super.mostrarDados();
         System.out.println("Departamento: "+ getDepartamento());
+        System.out.println("=================================");
     }
 }
