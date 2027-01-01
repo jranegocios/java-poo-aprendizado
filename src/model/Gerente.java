@@ -8,7 +8,7 @@ public class Gerente extends Funcionario{
     public Gerente(String nome, double salario , String departamento){
         super(nome, salario);
 
-        this.departamento = departamento;
+        setDepartamento(departamento);
     }
 
     // metodo acessor
@@ -16,6 +16,13 @@ public class Gerente extends Funcionario{
         return departamento;
     }
 
+    // metodo modificador
+    public void setDepartamento(String departamento){
+        if(departamento == null || departamento.isBlank()){
+            throw new IllegalArgumentException("Informe o departamento!");
+        }
+        this.departamento = departamento;
+    }
     @Override
     public void mostrarDados(){
         super.mostrarDados();

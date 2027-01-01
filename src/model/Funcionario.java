@@ -29,7 +29,7 @@ public class Funcionario {
     }
 
     public void setSalario(double salario){
-        if(salario <=0 ){
+        if(salario <= 0 ){
             throw new IllegalArgumentException("Salario nao pode ser menor ou igual a zero");
         }
        this.salario = salario;
