@@ -1,6 +1,8 @@
 package service;
 
 import java.util.ArrayList;
+
+import exception.FuncionarioDuplicadoException;
 import model.Funcionario;
 
 public class FuncionarioService {
@@ -10,15 +12,15 @@ public class FuncionarioService {
     // Adicionar funcionario
     public void adicionarFuncionario(Funcionario funcionario){
         // validar nome vazio
-        if(funcionario.getNome() == null || funcionario.getNome().isBlank()){
-            throw new IllegalArgumentException("O nome do funcionario nao pode ser vazio!");
+        if(funcionario == null){
+            throw new FuncionarioDuplicadoException("O nome do funcionario nao pode ser nulo!");
         }
 
         // percorrer lista
         for(Funcionario funcionarioAtual : funcionarios){
             //  verificar nome duplicados
             if(funcionarioAtual.getNome().equalsIgnoreCase(funcionario.getNome())){
-                throw new IllegalArgumentException("Funcionario ja cadastrado!");
+                throw new FuncionarioDuplicadoException("Funcionario ja cadastrado!");
             }
         }
 
